@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "GearPick",
+    "slug": "gearpick",
+    "version": "1.0.0",
+    "userInterfaceStyle": "dark",
+    "orientation": "portrait",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Profil fotoğrafını seçmek için galeriye erişim gerekiyor.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

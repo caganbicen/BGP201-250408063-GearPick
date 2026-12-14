@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function mine(uid) { return request.auth != null && request.auth.uid == uid; }
+  match /admins/{uid} { allow get: if mine(uid); }
+  match /products/{id} {
+    allow read: if true;
+    allow create, update, delete: if request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+  }
+  match /users/{uid}/items/{id} {
+    allow read, delete: if mine(uid);
+    allow create, update: if mine(uid) && request.resource.data.keys().hasOnly(['l','k'])
+      && request.resource.data.l is int && request.resource.data.l in [0,1]
+      && request.resource.data.k is string && request.resource.data.k.size() <= 64;
+  }
+ }
+}
