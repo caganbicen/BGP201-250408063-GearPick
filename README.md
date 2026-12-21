@@ -27,7 +27,7 @@ Firebase Authentication ve Cloud Firestore hesapları, listeleri ve ürün deği
 Node.js 24 ve Expo Go kullan. VS Code terminalini package.json dosyasının bulunduğu klasörde aç.
 
 ```powershell
-cd "BGP201-250408063-GearPick"
+cd "BGP201-250408063-GearPick-main"
 npm ci
 npx expo start --go
 ```
