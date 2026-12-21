@@ -24,7 +24,8 @@ Firebase Authentication ve Cloud Firestore hesapları, listeleri ve ürün deği
 
 ## Çalıştırma
 
-Node.js 24 ve Expo Go kullan. VS Code terminalini package.json dosyasının bulunduğu klasörde aç.
+1- Node.js 24 ve Expo Go kullan. VS Code terminalini package.json dosyasının bulunduğu klasörde aç.
+2- Node.js 24 ve Expo Go kullan. Expo kurulumunu yaptıktan sonra Exe dosyasını çalıştır. Qr kodu telefonundan okut.
 
 ```powershell
 cd "BGP201-250408063-GearPick-main"
