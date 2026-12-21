@@ -10,7 +10,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Profil fotoğrafını seçmek için galeriye erişim gerekiyor.",
-          "cameraPermission": false,
+          "cameraPermission": "Profil fotoğrafı çekmek için kameraya erişim gerekiyor.",
           "microphonePermission": false
         }
       ]
