@@ -14,13 +14,24 @@ export function Avatar({ uid }: { uid?: string }) {
         .then((x) => set(x || ""))
         .catch(() => Alert.alert("Fotoğraf okunamadı"));
   }, [key]);
-  async function pick() {
+  function chooseSource() {
+    Alert.alert("Profil fotoğrafı", "Fotoğrafını nasıl eklemek istersin?", [
+      { text: "Fotoğraf çek", onPress: () => pick(true) },
+      { text: "Galeriden seç", onPress: () => pick(false) },
+      { text: "Vazgeç", style: "cancel" },
+    ]);
+  }
+  async function pick(camera: boolean) {
     try {
-      const permission = await Gallery.requestMediaLibraryPermissionsAsync();
+      const permission = camera
+        ? await Gallery.requestCameraPermissionsAsync()
+        : await Gallery.requestMediaLibraryPermissionsAsync();
       if (!permission.granted)
         return Alert.alert(
-          "Galeri izni gerekli",
-          "Fotoğraf seçmek için galeri erişimine izin ver.",
+          camera ? "Kamera izni gerekli" : "Galeri izni gerekli",
+          camera
+            ? "Fotoğraf çekmek için kamera erişimine izin ver."
+            : "Fotoğraf seçmek için galeri erişimine izin ver.",
           [
             { text: "Vazgeç" },
             ...(!permission.canAskAgain
@@ -28,7 +39,8 @@ export function Avatar({ uid }: { uid?: string }) {
               : []),
           ],
         );
-      const res = await Gallery.launchImageLibraryAsync({
+      const launch = camera ? Gallery.launchCameraAsync : Gallery.launchImageLibraryAsync;
+      const res = await launch({
         allowsEditing: true,
         aspect: [1, 1],
         quality: 0.4,
@@ -56,7 +68,7 @@ export function Avatar({ uid }: { uid?: string }) {
       )}
       {btn(
         uri ? "Fotoğrafı değiştir" : "Profil fotoğrafı ekle",
-        pick,
+        chooseSource,
         false,
         {},
         "image",
