@@ -101,7 +101,9 @@ export function Account({
   if (!auth)
     return (
       <Text style={{ color: PALETTE.COLOR_A9ACB6 }}>
-        Cihaz profili · Listelerin bu telefonda saklanıyor.
+        {user === undefined
+          ? "Firebase bağlantısı kuruluyor…"
+          : "Cihaz profili · Buluta ulaşılamadı. Listelerin bu telefonda saklanıyor. Tekrar denemek için uygulamayı yeniden aç."}
       </Text>
     );
   return (
