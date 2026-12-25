@@ -6,6 +6,12 @@ Bireysel dönem projesi · Alışveriş ve İlan
 
 GearPick, oyuncuların bütçelerine ve kullanım alışkanlıklarına uygun mouse, klavye ve mousepad bulmasına yardımcı olur. Örneğin bir kullanıcı Claw tutuşunu ve bütçesini seçip önerilen iki mouse’un teknik özelliklerini yan yana inceleyebilir.
 
+## Demo videosu
+
+**[GearPick demosunu izle veya indir (MP4, 2 dk 56 sn)](docs/demo.mp4)**
+
+Videoda hesap girişi, kişiselleştirilmiş ekipman önerileri, ürün arama, fiyat karşılaştırması ve kişisel listeler telefonda gösteriliyor.
+
 [Firebase kurulum rehberi](FIREBASE.md)
 
 ## Özellikler
@@ -67,4 +73,5 @@ Expo web önizlemesi, 412 × 900 ekran boyutu.
 ## Yapay zekâ kullanım beyanı
 
 Proje fikrini, gereksinimleri ve tasarım tercihlerini kendim belirledim. Uygulama kodunun önemli bir bölümünün oluşturulması, Firebase entegrasyonu, arayüz düzenlemeleri, test, demo kaydı ve dokümantasyon süreçlerinde ChatGPT ve Codex'ten destek aldım. Hata ayıklama ve karşılaşılan sorunların çözümünü kendim gerçekleştirdim. Katalog bilgileri, değerlendirme puanları ve ürün görselleri dış kaynaklardan temin edilmiştir.
+
 
