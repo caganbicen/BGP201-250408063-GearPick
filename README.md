@@ -6,7 +6,7 @@ Bireysel dönem projesi · Alışveriş ve İlan
 
 GearPick, oyuncuların bütçelerine ve kullanım alışkanlıklarına uygun mouse, klavye ve mousepad bulmasına yardımcı olur. Örneğin bir kullanıcı Claw tutuşunu ve bütçesini seçip önerilen iki mouse’un teknik özelliklerini yan yana inceleyebilir.
 
- · [Firebase kurulumu](FIREBASE.md) · 
+[Firebase kurulum rehberi](FIREBASE.md)
 
 ## Özellikler
 
@@ -14,37 +14,49 @@ GearPick, oyuncuların bütçelerine ve kullanım alışkanlıklarına uygun mou
 - **Ürünler** ekranı 508 modeli marka ve model önerileriyle arar. Fiyatları TL, USD veya EUR cinsinden gösterir. Kurlar yaklaşık dönüşüm içindir. Stok ve mağaza fiyatları anlık değildir.
 - **Karşılaştır** bölümünde aynı kategoriden iki ürün seçilebilir ve seçimler bağımsız değiştirilebilir.
 - **Tier** ekranı 112 modeli S, A, B ve C seviyelerinde gösterir. Bir modele dokunmak detay ekranını açar.
-- **Profil** üzerinden kayıt, giriş, şifre sıfırlama ve çıkış yapılır. İstek ve sahiplik listeleri kullanıcı hesabıyla eşitlenir. Galeriden seçilen profil fotoğrafı yalnızca ilgili cihazda saklanır.
+- **Profil** üzerinden kayıt, giriş, şifre sıfırlama ve çıkış yapılır. İstek ve sahiplik listeleri kullanıcı hesabıyla eşitlenir. Profil fotoğrafı için kamerayla fotoğraf çekilebilir veya galeriden görsel seçilebilir. Uygulama seçilen kaynak için izin ister. İzin tekrar istenemiyorsa Ayarlar seçeneğini gösterir. Fotoğraf yalnızca cihazda, ilgili hesap için saklanır.
 
 ## Teknolojiler ve API
 
-React Native, Expo SDK 58 ve TypeScript kullanılır. React Navigation Native Stack ürün detaylarını, Bottom Tabs beş ana ekranı yönetir. Context ve React state ekranlar arasında seçimleri paylaşır. FlatList ürünleri gösterir. Expo Image Picker galeri iznini ve görsel seçimini, AsyncStorage cihazdaki verileri yönetir.
+React Native, Expo SDK 58 ve TypeScript kullanılır. React Navigation Native Stack ürün detaylarını, Bottom Tabs beş ana ekranı yönetir. Context ve React state ekranlar arasında seçimleri paylaşır. FlatList ürünleri gösterir. Expo Image Picker kamera ve galeri izinlerini ve fotoğraf seçimini, AsyncStorage cihazdaki verileri yönetir.
 
 Firebase Authentication ve Cloud Firestore hesapları, listeleri ve ürün değişikliklerini yönetir. [ExchangeRate-API](https://www.exchangerate-api.com/) üzerinden `fetch` ile [TL bazlı kurlar](https://open.er-api.com/v6/latest/TRY) alınır. Bağlantı hatasında TL ile devam edilebilir. Kur tarihine dokunarak veya ürün listesini aşağı çekerek yenileme yapılır.
 
-## Çalıştırma
+## Kurulum ve çalıştırma
 
-1- Node.js 24 ve Expo Go kullan. VS Code terminalini package.json dosyasının bulunduğu klasörde aç.
-2- Node.js 24 ve Expo Go kullan. Expo kurulumunu yaptıktan sonra Exe dosyasını çalıştır. Qr kodu telefonundan okut.
+Bilgisayara Node.js 24, telefona Expo Go kur. Projeyi indirdiysen ZIP dosyasını çıkar. VS Code ile `package.json`, `App.tsx` ve `src` klasörünün birlikte bulunduğu dizini aç. Terminali bu dizinde başlat.
+
+### Firebase
+
+Katalog, öneriler ve karşılaştırma Firebase ayarları olmadan kullanılabilir. Hesap oluşturma, giriş ve listeleri eşitleme için [Firebase kurulumunu](FIREBASE.md) tamamla. Mevcut ayarlarını korumak için yalnızca `.env` yoksa örnek dosyayı kopyala.
 
 ```powershell
-cd "BGP201-250408063-GearPick-main"
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+`.env` içindeki boş alanlara Firebase Web uygulamanın yapılandırmasını gir. E-posta/parola girişini aç ve Firestore kurallarını rehbere göre yayımla. GitHub’a yalnızca boş `.env.example` şablonunu ekle. `.env` ve `.env.local` bilgisayarında kalsın.
+
+### Expo Go
+
+```powershell
 npm ci
 npx expo start --go
 ```
 
-Aynı Wi-Fi ağındaki telefonda QR kodunu okut. Expo oturum isterse terminalde `npx expo login` çalıştır ve telefonda aynı hesabı kullan. Görseller ve bulut özellikleri internet gerektirir.
+Telefon ve bilgisayarı aynı Wi-Fi ağına bağla. Terminaldeki QR kodunu telefonla okut. Expo oturum isterse terminalde `npx expo login` çalıştır ve telefonda aynı hesabı kullan. Görseller, kurlar ve bulut özellikleri internet gerektirir.
 
-Firebase yapılandırması olmadan cihaz profili açılır. Kayıt ve eşitleme için [Firebase rehberini](FIREBASE.md) uygula. Kendi .env dosyanı depoya ekleme.
+Windows’ta alternatif olarak proje klasöründeki `GearPick.exe` dosyasını çalıştırabilirsin. Başlatıcı Expo sunucusunu açar. QR kodunu okuttuktan sonra terminal penceresini açık tut.
 
 ## Kontroller
+
+Öneri testlerini ve TypeScript denetimini çalıştırmak için aşağıdaki komutları kullan.
 
 ```powershell
 npm test
 npx tsc --noEmit
-node kontrol.cjs
 ```
 
+Firebase kurulumu tamamlandıysa `node kontrol.cjs` ile Firestore katalog okumasını dene. Hesap ve liste işlemlerini sınamak için giriş yap, bir ürünü Almak İstediklerim listesine ekle, Elimdekiler listesine taşı ve kaldır.
 
 ## Ekran görüntüleri
 
