@@ -1,1 +1,7 @@
-{"firestore":{"rules":"firestore.rules"}}
+{
+  "firestore": { "rules": "firestore.rules" },
+  "hosting": {
+    "public": "hosting",
+    "ignore": ["**/.*", "**/node_modules/**"]
+  }
+}

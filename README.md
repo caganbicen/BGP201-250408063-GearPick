@@ -28,13 +28,9 @@ Bilgisayara Node.js 24, telefona Expo Go kur. Projeyi indirdiysen ZIP dosyasın�
 
 ### Firebase
 
-Katalog, öneriler ve karşılaştırma Firebase ayarları olmadan kullanılabilir. Hesap oluşturma, giriş ve listeleri eşitleme için [Firebase kurulumunu](FIREBASE.md) tamamla. Mevcut ayarlarını korumak için yalnızca `.env` yoksa örnek dosyayı kopyala.
+Uygulama önce yerel Firebase ayarlarını kullanır. Gerekli alanlar eksikse GearPick yapılandırmasını Firebase Hosting üzerinden alır. Hosting yayına alındığında projeyi indiren kişi için ek ayar gerekmez. Kişisel listeler için Profil ekranından kendi hesabını oluştur. Hosting erişilemezse katalog ve cihaz listeleri kullanılabilir. Cihaz listeleri hesaba otomatik aktarılmaz.
 
-```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-```
-
-`.env` içindeki boş alanlara Firebase Web uygulamanın yapılandırmasını gir. E-posta/parola girişini aç ve Firestore kurallarını rehbere göre yayımla. GitHub’a yalnızca boş `.env.example` şablonunu ekle. `.env` ve `.env.local` bilgisayarında kalsın.
+[Hosting kurulumu ve bağlantı testi](FIREBASE.md)
 
 ### Expo Go
 
@@ -71,3 +67,4 @@ Expo web önizlemesi, 412 × 900 ekran boyutu.
 ## Yapay zekâ kullanım beyanı
 
 Proje fikrini, gereksinimleri ve tasarım tercihlerini kendim belirledim. Uygulama kodunun önemli bir bölümünün oluşturulması, Firebase entegrasyonu, arayüz düzenlemeleri, test, demo kaydı ve dokümantasyon süreçlerinde ChatGPT ve Codex'ten destek aldım. Hata ayıklama ve karşılaşılan sorunların çözümünü kendim gerçekleştirdim. Katalog bilgileri, değerlendirme puanları ve ürün görselleri dış kaynaklardan temin edilmiştir.
+
