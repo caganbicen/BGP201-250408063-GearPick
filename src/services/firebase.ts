@@ -1,3 +1,4 @@
+import { hostedConfig } from "./hostedConfig";
 import { useState, useEffect } from "react";
 import { Alert } from "react-native";
 import disk from "@react-native-async-storage/async-storage";
@@ -33,7 +34,7 @@ const config = {
   measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 const originals: Product[] = JSON.parse(JSON.stringify(data));
-const app =
+let app =
   config.apiKey && config.appId && config.projectId
     ? getApps().length
       ? getApp()
@@ -50,21 +51,42 @@ function start() {
     throw e;
   }
 }
-const auth = app ? start() : null,
+let auth = app ? start() : null,
   store = app ? getFirestore(app) : null;
+let pending: Promise<void> | undefined;
+async function connect() {
+  const remote = await hostedConfig();
+  app = getApps().length ? getApp() : initializeApp(remote);
+  const nextAuth = start();
+  store = getFirestore(app);
+  auth = nextAuth;
+}
 const warn = () =>
   Alert.alert(
     "Bağlantı sorunu",
     "İnternet bağlantısını ve Firestore izinlerini kontrol et.",
   );
 export function useProfile() {
-  const [user, setUser] = useState<User>(undefined),
+  const [ready, setReady] = useState(!!auth),
+    [user, setUser] = useState<User>(undefined),
     [local, setLocal] = useState<Saved>(null),
     [cloud, setCloud] = useState<CloudList>(null),
     [admin, setAdmin] = useState(false),
     [status, setStatus] = useState(""),
     [, refresh] = useState(0);
   useEffect(() => {
+    if (!ready) {
+      let active = true;
+      pending ??= connect().catch(() => {
+        pending = undefined;
+      });
+      pending.then(() => {
+        if (active) setReady(true);
+      });
+      return () => {
+        active = false;
+      };
+    }
     if (!auth)
       disk
         .getItem("GP1")
@@ -113,7 +135,7 @@ export function useProfile() {
       stop();
       off();
     };
-  }, []);
+  }, [ready]);
   useEffect(() => {
     if (!user) return;
     const off = onSnapshot(
